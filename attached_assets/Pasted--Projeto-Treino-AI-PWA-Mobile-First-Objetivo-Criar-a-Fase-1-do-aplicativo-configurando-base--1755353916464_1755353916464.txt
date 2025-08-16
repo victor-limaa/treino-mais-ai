@@ -1,0 +1,87 @@
+# Projeto: Treino+ AI — PWA Mobile-First
+Objetivo: Criar a Fase 1 do aplicativo, configurando base do projeto, autenticação com Firebase, perfil de usuário e navegação inicial.
+
+---
+
+## Descrição geral
+Criar um projeto React + Vite + TailwindCSS configurado como PWA.  
+Integrar Firebase (Auth + Firestore).  
+Implementar fluxo de autenticação (cadastro, login, recuperação de senha), edição de perfil e navegação principal (bottom navigation com 5 tabs: Home, Treinos, Biblioteca, IA, Perfil).  
+Design mobile-first, responsivo, seguindo estilo clean e amigável.
+
+---
+
+## Requisitos Funcionais
+1. **Setup**
+   - React + Vite + Tailwind
+   - Configuração PWA (manifest, service worker, ícones)
+   - Firebase SDK integrado (Auth, Firestore)
+   - Estrutura de pastas:
+     - /src/pages
+     - /src/components
+     - /src/lib
+     - /src/hooks
+     - /public
+
+2. **Autenticação**
+   - Cadastro/login Firebase Auth (email/senha)
+   - Recuperação de senha
+   - Logout
+   - Distinção entre perfis: Atleta e Personal Trainer
+
+3. **Perfil**
+   - Tela para editar nome, foto, tipo de conta
+   - Dados persistidos no Firestore
+   - Validação com Zod
+
+4. **Navegação**
+   - Bottom navigation com 5 tabs
+   - Mobile-first, adaptável para desktop
+
+---
+
+## Boas práticas e segurança
+- Configurações sensíveis em `.env` (criar `.env.example`)
+- Firestore Rules: cada usuário só acessa seus dados
+- Validação de inputs com Zod
+- Sanitização de dados antes de salvar
+- Rotas privadas protegidas
+- Logs sem dados sensíveis
+- IndexedDB para cache básico
+
+---
+
+## Desenvolvimento padrão
+- Componentização
+- Acessibilidade (aria-labels, contraste)
+- Testes unitários (validações) e integração (fluxo auth → perfil)
+- Commits: Conventional Commits
+- README.md com setup (Firebase + .env)
+
+---
+
+## Critérios de Aceite
+- App funciona como PWA instalável
+- Fluxo cadastro → login → edição de perfil completo
+- Bottom nav acessando as 5 telas
+- UI responsiva e similar às referências fornecidas
+- Dados persistem no Firestore com segurança aplicada
+
+---
+
+## Tarefas esperadas da IA
+1. Criar estrutura do projeto
+2. Configurar Firebase (Auth + Firestore)
+3. Implementar autenticação
+4. Criar tela de edição de perfil
+5. Implementar bottom nav
+6. Configurar responsividade
+7. Escrever Firestore Rules básicas
+8. Adicionar testes e README
+
+---
+
+## Entregável
+- Projeto rodando em Replit (`npm install && npm run dev`)
+- README.md com instruções
+- Commit inicial: `feat: setup project with auth, profile, and bottom navigation`
