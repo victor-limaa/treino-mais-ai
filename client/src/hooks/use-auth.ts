@@ -32,31 +32,57 @@ export function useAuth() {
     const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
       if (firebaseUser) {
         try {
-          // Get user data from Firestore
+          // Try to get user data from Firestore
           const userDoc = await getDoc(doc(db, 'users', firebaseUser.uid));
+          
+          let userData: User;
           if (userDoc.exists()) {
-            const userData = userDoc.data() as User;
-            setState({
-              user: userData,
-              firebaseUser,
-              loading: false,
-              error: null,
-            });
+            userData = userDoc.data() as User;
           } else {
-            // User exists in Firebase Auth but not in Firestore
-            setState({
-              user: null,
-              firebaseUser,
-              loading: false,
-              error: 'User profile not found',
-            });
+            // Create minimal user data from Firebase Auth if Firestore fails
+            userData = {
+              id: firebaseUser.uid,
+              email: firebaseUser.email || '',
+              name: firebaseUser.displayName || 'Usuário',
+              accountType: 'atleta',
+              firebaseUid: firebaseUser.uid,
+              photoURL: firebaseUser.photoURL,
+              createdAt: new Date(),
+              updatedAt: new Date(),
+            };
+            
+            // Try to save to Firestore but don't fail if it doesn't work
+            try {
+              await setDoc(doc(db, 'users', firebaseUser.uid), userData);
+            } catch (firestoreError) {
+              console.warn('Failed to save user to Firestore:', firestoreError);
+            }
           }
-        } catch (error) {
+          
           setState({
-            user: null,
+            user: userData,
             firebaseUser,
             loading: false,
-            error: error instanceof Error ? error.message : 'Failed to load user data',
+            error: null,
+          });
+        } catch (error) {
+          // If Firestore fails completely, create user from Firebase Auth
+          const userData: User = {
+            id: firebaseUser.uid,
+            email: firebaseUser.email || '',
+            name: firebaseUser.displayName || 'Usuário',
+            accountType: 'atleta',
+            firebaseUid: firebaseUser.uid,
+            photoURL: firebaseUser.photoURL,
+            createdAt: new Date(),
+            updatedAt: new Date(),
+          };
+          
+          setState({
+            user: userData,
+            firebaseUser,
+            loading: false,
+            error: null,
           });
         }
       } else {
@@ -93,38 +119,44 @@ export function useAuth() {
       const result = await signInWithPopup(auth, googleProvider);
       const firebaseUser = result.user;
 
-      // Check if user exists in Firestore
-      const userDoc = await getDoc(doc(db, 'users', firebaseUser.uid));
-      
-      if (!userDoc.exists()) {
-        // Create user document for new Google user
-        const userData: Omit<User, 'id' | 'createdAt' | 'updatedAt'> = {
-          email: firebaseUser.email || '',
-          name: firebaseUser.displayName || 'Usuário Google',
-          accountType: 'atleta', // Default to atleta, user can change later
-          firebaseUid: firebaseUser.uid,
-          photoURL: firebaseUser.photoURL,
-        };
+      // Try to check if user exists in Firestore, but don't fail if it doesn't work
+      try {
+        const userDoc = await getDoc(doc(db, 'users', firebaseUser.uid));
+        
+        if (!userDoc.exists()) {
+          // Create user document for new Google user
+          const userData = {
+            id: firebaseUser.uid,
+            email: firebaseUser.email || '',
+            name: firebaseUser.displayName || 'Usuário Google',
+            accountType: 'atleta' as const,
+            firebaseUid: firebaseUser.uid,
+            photoURL: firebaseUser.photoURL,
+            createdAt: new Date(),
+            updatedAt: new Date(),
+          };
 
-        await setDoc(doc(db, 'users', firebaseUser.uid), {
-          ...userData,
-          id: firebaseUser.uid,
-          createdAt: new Date(),
-          updatedAt: new Date(),
-        });
+          try {
+            await setDoc(doc(db, 'users', firebaseUser.uid), userData);
 
-        // Initialize user stats
-        await setDoc(doc(db, 'userStats', firebaseUser.uid), {
-          id: firebaseUser.uid,
-          userId: firebaseUser.uid,
-          totalWorkouts: '0',
-          totalMinutes: '0',
-          currentStreak: '0',
-          weeklyWorkouts: '0',
-          weeklyMinutes: '0',
-          weeklyCalories: '0',
-          updatedAt: new Date(),
-        });
+            // Initialize user stats
+            await setDoc(doc(db, 'userStats', firebaseUser.uid), {
+              id: firebaseUser.uid,
+              userId: firebaseUser.uid,
+              totalWorkouts: '0',
+              totalMinutes: '0',
+              currentStreak: '0',
+              weeklyWorkouts: '0',
+              weeklyMinutes: '0',
+              weeklyCalories: '0',
+              updatedAt: new Date(),
+            });
+          } catch (firestoreError) {
+            console.warn('Failed to save Google user to Firestore:', firestoreError);
+          }
+        }
+      } catch (firestoreError) {
+        console.warn('Failed to check user in Firestore:', firestoreError);
       }
       
       // Authentication state change will be handled by onAuthStateChanged
@@ -149,35 +181,39 @@ export function useAuth() {
       // Update Firebase Auth profile
       await updateProfile(firebaseUser, { displayName: name });
 
-      // Create user document in Firestore
-      const userData: Omit<User, 'id' | 'createdAt' | 'updatedAt'> = {
+      // Create user document in Firestore (try but don't fail if it doesn't work)
+      const userData = {
+        id: firebaseUser.uid,
         email,
         name,
         accountType,
         firebaseUid: firebaseUser.uid,
         photoURL: null,
-      };
-
-      await setDoc(doc(db, 'users', firebaseUser.uid), {
-        ...userData,
-        id: firebaseUser.uid,
         createdAt: new Date(),
         updatedAt: new Date(),
-      });
+      };
 
-      // Initialize user stats
-      await setDoc(doc(db, 'userStats', firebaseUser.uid), {
-        id: firebaseUser.uid,
-        userId: firebaseUser.uid,
-        totalWorkouts: '0',
-        totalMinutes: '0',
-        currentStreak: '0',
-        weeklyWorkouts: '0',
-        weeklyMinutes: '0',
-        weeklyCalories: '0',
-        updatedAt: new Date(),
-      });
+      try {
+        await setDoc(doc(db, 'users', firebaseUser.uid), userData);
 
+        // Initialize user stats
+        await setDoc(doc(db, 'userStats', firebaseUser.uid), {
+          id: firebaseUser.uid,
+          userId: firebaseUser.uid,
+          totalWorkouts: '0',
+          totalMinutes: '0',
+          currentStreak: '0',
+          weeklyWorkouts: '0',
+          weeklyMinutes: '0',
+          weeklyCalories: '0',
+          updatedAt: new Date(),
+        });
+      } catch (firestoreError) {
+        console.warn('Failed to save user data to Firestore:', firestoreError);
+        // Continue anyway - the user will be created from Firebase Auth
+      }
+
+      // The onAuthStateChanged will handle the user state update
     } catch (error) {
       setState(prev => ({
         ...prev,
