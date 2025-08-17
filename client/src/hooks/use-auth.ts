@@ -6,10 +6,11 @@ import {
   createUserWithEmailAndPassword,
   signOut,
   sendPasswordResetEmail,
-  updateProfile
+  updateProfile,
+  signInWithPopup
 } from 'firebase/auth';
 import { doc, getDoc, setDoc, updateDoc } from 'firebase/firestore';
-import { auth, db } from '@/lib/firebase';
+import { auth, db, googleProvider } from '@/lib/firebase';
 import type { User } from '@shared/schema';
 
 export interface AuthState {
@@ -75,11 +76,63 @@ export function useAuth() {
     try {
       setState(prev => ({ ...prev, loading: true, error: null }));
       await signInWithEmailAndPassword(auth, email, password);
+      // Authentication state change will be handled by onAuthStateChanged
     } catch (error) {
       setState(prev => ({
         ...prev,
         loading: false,
         error: error instanceof Error ? error.message : 'Login failed',
+      }));
+      throw error;
+    }
+  };
+
+  const loginWithGoogle = async () => {
+    try {
+      setState(prev => ({ ...prev, loading: true, error: null }));
+      const result = await signInWithPopup(auth, googleProvider);
+      const firebaseUser = result.user;
+
+      // Check if user exists in Firestore
+      const userDoc = await getDoc(doc(db, 'users', firebaseUser.uid));
+      
+      if (!userDoc.exists()) {
+        // Create user document for new Google user
+        const userData: Omit<User, 'id' | 'createdAt' | 'updatedAt'> = {
+          email: firebaseUser.email || '',
+          name: firebaseUser.displayName || 'Usuário Google',
+          accountType: 'atleta', // Default to atleta, user can change later
+          firebaseUid: firebaseUser.uid,
+          photoURL: firebaseUser.photoURL,
+        };
+
+        await setDoc(doc(db, 'users', firebaseUser.uid), {
+          ...userData,
+          id: firebaseUser.uid,
+          createdAt: new Date(),
+          updatedAt: new Date(),
+        });
+
+        // Initialize user stats
+        await setDoc(doc(db, 'userStats', firebaseUser.uid), {
+          id: firebaseUser.uid,
+          userId: firebaseUser.uid,
+          totalWorkouts: '0',
+          totalMinutes: '0',
+          currentStreak: '0',
+          weeklyWorkouts: '0',
+          weeklyMinutes: '0',
+          weeklyCalories: '0',
+          updatedAt: new Date(),
+        });
+      }
+      
+      // Authentication state change will be handled by onAuthStateChanged
+    } catch (error) {
+      setState(prev => ({
+        ...prev,
+        loading: false,
+        error: error instanceof Error ? error.message : 'Google login failed',
       }));
       throw error;
     }
@@ -197,6 +250,7 @@ export function useAuth() {
   return {
     ...state,
     login,
+    loginWithGoogle,
     signup,
     logout,
     resetPassword,
