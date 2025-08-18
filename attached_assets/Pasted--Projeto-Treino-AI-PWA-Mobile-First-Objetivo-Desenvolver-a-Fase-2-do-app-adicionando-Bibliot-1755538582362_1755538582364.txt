@@ -1,0 +1,81 @@
+# Projeto: Treino+ AI — PWA Mobile-First
+Objetivo: Desenvolver a Fase 2 do app, adicionando Biblioteca de Exercícios integrada à ExerciseDB API (com fallback local), Criação de Fichas e Execução de Treinos.
+
+---
+
+## Descrição
+Usuários devem poder consultar exercícios (via API ou JSON local), criar fichas de treino personalizadas e executar os treinos registrando progresso.  
+Design mobile-first, responsivo, seguindo estilo da Fase 1.  
+Persistência no Firestore.
+
+---
+
+## Requisitos Funcionais
+1. **Biblioteca de Exercícios**
+   - Integração com **ExerciseDB API**.
+   - Se indisponível, usar fallback: `exercises.json` em `/public`.
+   - Listagem com nome, grupo muscular, equipamento, imagem/vídeo, instruções.
+   - Busca por nome, filtro por grupo muscular/equipamento.
+
+2. **Criação de Ficha de Treino**
+   - Tela “Novo Treino”.
+   - Selecionar exercícios da biblioteca.
+   - Definir séries, reps, carga, descanso.
+   - Salvar ficha no Firestore (`workouts`).
+
+3. **Execução de Treino**
+   - Tela mostrando lista de exercícios da ficha.
+   - Marcar concluído, registrar carga e observações.
+   - Barra de progresso.
+   - Salvar log no Firestore (`workout_logs`).
+
+---
+
+## Segurança e Boas Práticas
+- Firestore Rules:
+  - `exercises`: leitura pública.
+  - `workouts` e `workout_logs`: somente usuário dono pode ler/escrever.
+- Configurações sensíveis em `.env` (Firebase + API Key).
+- Validação com Zod.
+- Sanitização de inputs.
+- IndexedDB para cache local de exercícios.
+
+---
+
+## Desenvolvimento Padrão
+- Criar hooks `useExercises` para consumir API + fallback.
+- Componentes: `ExerciseCard`, `WorkoutForm`, `WorkoutProgress`.
+- Mobile-first (bottom nav já existente).
+- Testes:
+  - Unitários para formulários de treino.
+  - Integração: criar treino → executar → salvar log.
+
+---
+
+## Critérios de Aceite
+- Biblioteca acessível via API ou fallback JSON.
+- Usuário consegue criar e executar treinos.
+- Logs persistem corretamente no Firestore.
+- Responsividade confirmada em mobile/desktop.
+- Dados protegidos por regras de segurança.
+
+---
+
+## Tarefas esperadas da IA
+1. Criar JSON local `exercises.json` com seed inicial (ex: 50 exercícios).
+2. Implementar hook para buscar dados da API + fallback JSON.
+3. Criar tela Biblioteca.
+4. Criar tela Criação de Treino.
+5. Criar tela Execução de Treino.
+6. Persistir fichas e logs no Firestore.
+7. Escrever regras de segurança.
+8. Criar testes unitários e integração.
+9. Atualizar README.md.
+
+---
+
+## Entregável
+- Projeto rodando no Replit (`npm install && npm run dev`).
+- JSON fallback incluído.
+- README.md atualizado (config API + Firebase).
+- Commit: `feat: add exercises library with API and fallback, workout creation, and execution`

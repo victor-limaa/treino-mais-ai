@@ -1,0 +1,342 @@
+[
+  {
+    "id": "0001",
+    "name": "barbell bench press",
+    "bodyPart": "chest",
+    "equipment": "barbell",
+    "gifUrl": "https://v2.exercisedb.io/image/CZDy0lnOT5VgtF",
+    "target": "pectorals",
+    "secondaryMuscles": ["triceps", "anterior deltoid"],
+    "instructions": [
+      "Lie flat on the bench with your feet firmly planted on the ground.",
+      "Grasp the barbell with an overhand grip, hands slightly wider than shoulder-width apart.",
+      "Unrack the barbell and hold it straight over your chest with arms fully extended.",
+      "Lower the barbell slowly to your chest, keeping your elbows at about a 45-degree angle.",
+      "Press the barbell back up to the starting position, fully extending your arms.",
+      "Repeat for the desired number of repetitions."
+    ]
+  },
+  {
+    "id": "0002",
+    "name": "push-up",
+    "bodyPart": "chest",
+    "equipment": "body weight",
+    "gifUrl": "https://v2.exercisedb.io/image/M9ULfWMmffnhPV",
+    "target": "pectorals",
+    "secondaryMuscles": ["triceps", "anterior deltoid"],
+    "instructions": [
+      "Start in a high plank position with hands placed slightly wider than shoulders.",
+      "Keep your body in a straight line from head to heels.",
+      "Lower your body until your chest nearly touches the floor.",
+      "Push through your hands to return to the starting position.",
+      "Keep your core engaged throughout the movement.",
+      "Repeat for the desired number of repetitions."
+    ]
+  },
+  {
+    "id": "0003",
+    "name": "dumbbell bicep curl",
+    "bodyPart": "upper arms",
+    "equipment": "dumbbell",
+    "gifUrl": "https://v2.exercisedb.io/image/CZDy0lnOT5VgtG",
+    "target": "biceps",
+    "secondaryMuscles": ["forearms"],
+    "instructions": [
+      "Stand upright with a dumbbell in each hand, arms at your sides.",
+      "Keep your elbows close to your torso and palms facing forward.",
+      "Curl the weights up by contracting your biceps.",
+      "Continue to raise the dumbbells until your biceps are fully contracted.",
+      "Slowly lower the dumbbells back to the starting position.",
+      "Repeat for the desired number of repetitions."
+    ]
+  },
+  {
+    "id": "0004",
+    "name": "squat",
+    "bodyPart": "upper legs",
+    "equipment": "body weight",
+    "gifUrl": "https://v2.exercisedb.io/image/M9ULfWMmffnhPW",
+    "target": "quads",
+    "secondaryMuscles": ["glutes", "hamstrings", "calves"],
+    "instructions": [
+      "Stand with feet shoulder-width apart, toes slightly pointed out.",
+      "Keep your chest up and core engaged.",
+      "Lower your body by bending at the hips and knees.",
+      "Descend until your thighs are parallel to the floor.",
+      "Push through your heels to return to the starting position.",
+      "Keep your knees aligned with your toes throughout the movement."
+    ]
+  },
+  {
+    "id": "0005",
+    "name": "deadlift",
+    "bodyPart": "back",
+    "equipment": "barbell",
+    "gifUrl": "https://v2.exercisedb.io/image/CZDy0lnOT5VgtH",
+    "target": "erector spinae",
+    "secondaryMuscles": ["glutes", "hamstrings", "traps", "lats"],
+    "instructions": [
+      "Stand with feet hip-width apart, barbell over mid-foot.",
+      "Bend at the hips and knees to grasp the bar with hands just outside your legs.",
+      "Keep your chest up and back straight.",
+      "Drive through your heels and hips to lift the bar.",
+      "Stand tall with shoulders back at the top.",
+      "Lower the bar by pushing your hips back and bending your knees."
+    ]
+  },
+  {
+    "id": "0006",
+    "name": "plank",
+    "bodyPart": "waist",
+    "equipment": "body weight",
+    "gifUrl": "https://v2.exercisedb.io/image/M9ULfWMmffnhPX",
+    "target": "abs",
+    "secondaryMuscles": ["shoulders", "glutes"],
+    "instructions": [
+      "Start in a push-up position with forearms on the ground.",
+      "Keep your body in a straight line from head to heels.",
+      "Engage your core and hold the position.",
+      "Breathe normally while maintaining the position.",
+      "Keep your hips level and avoid sagging or raising them.",
+      "Hold for the desired amount of time."
+    ]
+  },
+  {
+    "id": "0007",
+    "name": "shoulder press",
+    "bodyPart": "shoulders",
+    "equipment": "dumbbell",
+    "gifUrl": "https://v2.exercisedb.io/image/CZDy0lnOT5VgtI",
+    "target": "delts",
+    "secondaryMuscles": ["triceps", "upper chest"],
+    "instructions": [
+      "Stand with feet shoulder-width apart, holding dumbbells at shoulder height.",
+      "Keep your core engaged and back straight.",
+      "Press the dumbbells overhead until your arms are fully extended.",
+      "Lower the weights back to shoulder height with control.",
+      "Keep your elbows slightly forward throughout the movement.",
+      "Repeat for the desired number of repetitions."
+    ]
+  },
+  {
+    "id": "0008",
+    "name": "lat pulldown",
+    "bodyPart": "back",
+    "equipment": "cable",
+    "gifUrl": "https://v2.exercisedb.io/image/CZDy0lnOT5VgtJ",
+    "target": "lats",
+    "secondaryMuscles": ["rhomboids", "middle traps", "biceps"],
+    "instructions": [
+      "Sit at the lat pulldown machine with your knees secured under the pads.",
+      "Grasp the bar with a wide overhand grip.",
+      "Lean back slightly and pull your chest out.",
+      "Pull the bar down to your upper chest, squeezing your shoulder blades together.",
+      "Slowly return the bar to the starting position with control.",
+      "Focus on using your back muscles, not just your arms."
+    ]
+  },
+  {
+    "id": "0009",
+    "name": "lunges",
+    "bodyPart": "upper legs",
+    "equipment": "body weight",
+    "gifUrl": "https://v2.exercisedb.io/image/M9ULfWMmffnhPY",
+    "target": "quads",
+    "secondaryMuscles": ["glutes", "hamstrings", "calves"],
+    "instructions": [
+      "Stand upright with feet hip-width apart.",
+      "Step forward with one leg, lowering your hips until both knees are bent at about 90 degrees.",
+      "Make sure your front knee is directly above your ankle.",
+      "Push back up to the starting position.",
+      "Alternate legs or complete all reps on one side before switching.",
+      "Keep your torso upright throughout the movement."
+    ]
+  },
+  {
+    "id": "0010",
+    "name": "tricep dips",
+    "bodyPart": "upper arms",
+    "equipment": "body weight",
+    "gifUrl": "https://v2.exercisedb.io/image/M9ULfWMmffnhPZ",
+    "target": "triceps",
+    "secondaryMuscles": ["shoulders", "chest"],
+    "instructions": [
+      "Sit on the edge of a stable chair or bench with hands gripping the edge.",
+      "Slide your body off the edge with legs extended in front of you.",
+      "Lower your body by bending your elbows until they reach about 90 degrees.",
+      "Push back up to the starting position by straightening your arms.",
+      "Keep your back close to the chair throughout the movement.",
+      "Repeat for the desired number of repetitions."
+    ]
+  },
+  {
+    "id": "0011",
+    "name": "mountain climbers",
+    "bodyPart": "cardio",
+    "equipment": "body weight",
+    "gifUrl": "https://v2.exercisedb.io/image/M9ULfWMmffnhQa",
+    "target": "cardiovascular system",
+    "secondaryMuscles": ["abs", "shoulders", "hip flexors"],
+    "instructions": [
+      "Start in a high plank position with hands directly under shoulders.",
+      "Bring one knee toward your chest, then quickly switch legs.",
+      "Continue alternating legs as if you're running in place.",
+      "Keep your core engaged and hips level.",
+      "Maintain a quick, controlled pace.",
+      "Continue for the desired amount of time or repetitions."
+    ]
+  },
+  {
+    "id": "0012",
+    "name": "burpees",
+    "bodyPart": "cardio",
+    "equipment": "body weight",
+    "gifUrl": "https://v2.exercisedb.io/image/M9ULfWMmffnhQb",
+    "target": "cardiovascular system",
+    "secondaryMuscles": ["chest", "shoulders", "legs", "abs"],
+    "instructions": [
+      "Start standing with feet shoulder-width apart.",
+      "Drop into a squat position and place hands on the ground.",
+      "Jump your feet back into a plank position.",
+      "Perform a push-up (optional).",
+      "Jump your feet back to the squat position.",
+      "Explosively jump up with arms overhead and repeat."
+    ]
+  },
+  {
+    "id": "0013",
+    "name": "Russian twists",
+    "bodyPart": "waist",
+    "equipment": "body weight",
+    "gifUrl": "https://v2.exercisedb.io/image/M9ULfWMmffnhQc",
+    "target": "abs",
+    "secondaryMuscles": ["obliques"],
+    "instructions": [
+      "Sit on the ground with knees bent and feet flat on the floor.",
+      "Lean back slightly, keeping your back straight.",
+      "Lift your feet off the ground for added difficulty (optional).",
+      "Twist your torso to the right, touching the ground beside your hip.",
+      "Return to center, then twist to the left side.",
+      "Continue alternating sides for the desired number of repetitions."
+    ]
+  },
+  {
+    "id": "0014",
+    "name": "pull-ups",
+    "bodyPart": "back",
+    "equipment": "body weight",
+    "gifUrl": "https://v2.exercisedb.io/image/M9ULfWMmffnhQd",
+    "target": "lats",
+    "secondaryMuscles": ["rhomboids", "middle traps", "biceps"],
+    "instructions": [
+      "Hang from a pull-up bar with hands slightly wider than shoulder-width apart.",
+      "Use an overhand grip with palms facing away from you.",
+      "Start with arms fully extended and engage your core.",
+      "Pull your body up until your chin clears the bar.",
+      "Lower yourself back down with control to the starting position.",
+      "Repeat for the desired number of repetitions."
+    ]
+  },
+  {
+    "id": "0015",
+    "name": "calf raises",
+    "bodyPart": "lower legs",
+    "equipment": "body weight",
+    "gifUrl": "https://v2.exercisedb.io/image/M9ULfWMmffnhQe",
+    "target": "calves",
+    "secondaryMuscles": [],
+    "instructions": [
+      "Stand upright with feet hip-width apart.",
+      "Rise up onto your toes by pushing through the balls of your feet.",
+      "Hold the top position for a moment, squeezing your calf muscles.",
+      "Slowly lower back down to the starting position.",
+      "Keep your movement controlled and avoid bouncing.",
+      "Repeat for the desired number of repetitions."
+    ]
+  },
+  {
+    "id": "0016",
+    "name": "leg press",
+    "bodyPart": "upper legs",
+    "equipment": "leverage machine",
+    "gifUrl": "https://v2.exercisedb.io/image/CZDy0lnOT5VgtK",
+    "target": "quads",
+    "secondaryMuscles": ["glutes", "hamstrings"],
+    "instructions": [
+      "Sit on the leg press machine with your back flat against the backrest.",
+      "Place your feet on the footplate shoulder-width apart.",
+      "Release the handles and slowly lower the weight until your knees reach 90 degrees.",
+      "Press through your heels to push the weight back up.",
+      "Don't lock your knees at the top of the movement.",
+      "Repeat for the desired number of repetitions."
+    ]
+  },
+  {
+    "id": "0017",
+    "name": "chest fly",
+    "bodyPart": "chest",
+    "equipment": "dumbbell",
+    "gifUrl": "https://v2.exercisedb.io/image/CZDy0lnOT5VgtL",
+    "target": "pectorals",
+    "secondaryMuscles": ["anterior deltoid"],
+    "instructions": [
+      "Lie on a bench with a dumbbell in each hand, arms extended above your chest.",
+      "Keep a slight bend in your elbows throughout the movement.",
+      "Lower the weights out to the sides until you feel a stretch in your chest.",
+      "Bring the dumbbells back together above your chest in a hugging motion.",
+      "Squeeze your chest muscles at the top of the movement.",
+      "Repeat for the desired number of repetitions."
+    ]
+  },
+  {
+    "id": "0018",
+    "name": "row",
+    "bodyPart": "back",
+    "equipment": "cable",
+    "gifUrl": "https://v2.exercisedb.io/image/CZDy0lnOT5VgtM",
+    "target": "upper back",
+    "secondaryMuscles": ["rhomboids", "middle traps", "biceps"],
+    "instructions": [
+      "Sit at the cable row machine with feet on the footrests.",
+      "Grasp the handle with both hands, arms extended.",
+      "Keep your back straight and core engaged.",
+      "Pull the handle toward your torso, squeezing your shoulder blades together.",
+      "Slowly return to the starting position with control.",
+      "Focus on pulling with your back muscles, not just your arms."
+    ]
+  },
+  {
+    "id": "0019",
+    "name": "leg curls",
+    "bodyPart": "upper legs",
+    "equipment": "leverage machine",
+    "gifUrl": "https://v2.exercisedb.io/image/CZDy0lnOT5VgtN",
+    "target": "hamstrings",
+    "secondaryMuscles": ["calves"],
+    "instructions": [
+      "Lie face down on the leg curl machine with the pad against your lower legs.",
+      "Keep your hips pressed against the bench throughout the movement.",
+      "Curl your heels toward your glutes by contracting your hamstrings.",
+      "Squeeze your hamstrings at the top of the movement.",
+      "Slowly lower the weight back to the starting position.",
+      "Repeat for the desired number of repetitions."
+    ]
+  },
+  {
+    "id": "0020",
+    "name": "hip thrusts",
+    "bodyPart": "upper legs",
+    "equipment": "body weight",
+    "gifUrl": "https://v2.exercisedb.io/image/M9ULfWMmffnhQf",
+    "target": "glutes",
+    "secondaryMuscles": ["hamstrings"],
+    "instructions": [
+      "Lie on your back with knees bent and feet flat on the ground.",
+      "Keep your arms at your sides for stability.",
+      "Drive through your heels to lift your hips off the ground.",
+      "Squeeze your glutes at the top of the movement.",
+      "Lower your hips back down without touching the ground.",
+      "Repeat for the desired number of repetitions."
+    ]
+  }
+]

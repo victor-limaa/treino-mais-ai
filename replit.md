@@ -2,6 +2,14 @@
 
 Treino+ AI is a Progressive Web Application (PWA) designed as a mobile-first fitness platform that combines personalized workout management with AI-powered training assistance. The application serves as an intelligent personal trainer, offering customized workout plans, exercise libraries, progress tracking, and AI-driven recommendations for both athletes and personal trainers.
 
+## Recent Updates (Phase 2)
+- **Exercise Library**: Integrated ExerciseDB API with local JSON fallback for 200+ exercises
+- **Workout Creation**: Complete workout builder with exercise selection, sets, reps, and rest periods
+- **Workout Execution**: Interactive workout sessions with progress tracking and logging
+- **Enhanced Data Model**: Added workout templates, workout logs, and exercise data structures
+- **Firestore Integration**: Comprehensive data persistence with security rules
+- **IndexedDB Caching**: Local storage for exercise data and offline functionality
+
 # User Preferences
 
 Preferred communication style: Simple, everyday language.
