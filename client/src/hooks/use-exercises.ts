@@ -2,9 +2,7 @@ import { useState, useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import type { Exercise } from '@shared/schema';
 
-const RAPIDAPI_KEY = import.meta.env.VITE_RAPIDAPI_KEY;
-const RAPIDAPI_HOST = 'exercisedb.p.rapidapi.com';
-const API_BASE_URL = `https://${RAPIDAPI_HOST}`;
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 // IndexedDB utilities for caching
 const DB_NAME = 'TreinoAI_ExerciseDB';
@@ -83,16 +81,8 @@ const exerciseDB = new ExerciseDB();
 
 // API functions
 async function fetchFromAPI(endpoint: string): Promise<any> {
-  if (!RAPIDAPI_KEY) {
-    throw new Error('ExerciseDB API key not configured');
-  }
 
-  const response = await fetch(`${API_BASE_URL}${endpoint}`, {
-    headers: {
-      'X-RapidAPI-Key': RAPIDAPI_KEY,
-      'X-RapidAPI-Host': RAPIDAPI_HOST,
-    },
-  });
+  const response = await fetch(`${API_BASE_URL}${endpoint}`);
 
   if (!response.ok) {
     throw new Error(`API request failed: ${response.status}`);
